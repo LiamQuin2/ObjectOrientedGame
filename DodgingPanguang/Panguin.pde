@@ -1,0 +1,5 @@
+class Panguin {
+
+  Panguin() {
+  }
+}
