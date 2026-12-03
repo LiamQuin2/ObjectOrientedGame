@@ -7,7 +7,7 @@ class Panguin {
   }
 
   void display() {
-    image(panguin, panX + 200, 300, 125, 125);
+    image(panguin, panX + 200, 360, 125, 125);
 
     if (panX < -240) {
       panX = 240;
