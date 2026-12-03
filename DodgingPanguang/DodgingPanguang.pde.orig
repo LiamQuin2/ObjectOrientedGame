@@ -1,32 +1,40 @@
 <<<<<<< HEAD
 Atmosphere atmo;
-=======
 Panguin pan;
-
-float direction = 1; // -1 means Left, 1 means Right
->>>>>>> Panguin
+=======
+ArrayList<Icicles> ice;
+>>>>>>> Icicles
 
 void setup() {
   imageMode(CENTER);
   size(400, 400);
-<<<<<<< HEAD
   imageMode(CENTER);
+<<<<<<< HEAD
   noStroke();
   atmo = new Atmosphere();
+  pan = new Panguin();
 }
 
 void draw() {
   background(209, 221, 255);
-  
+  pan.display();
+  pan.keyPressed();
   atmo.display();
 =======
-  pan = new Panguin();
+  ice = new ArrayList<Icicles>();
 }
 
 void draw() {
   background(255);
 
-  pan.display();
-  pan.keyPressed();
->>>>>>> Panguin
+  for (int i = 0; i < ice.size(); i++) {
+    ice.get(i).display();
+    ice.get(i).move();
+  }
+
+  if (frameCount % 50 == 0) {
+    Icicles s = new Icicles(random(width), 0);
+    ice.add(s);
+  }
+>>>>>>> Icicles
 }
