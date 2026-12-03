@@ -1,6 +1,7 @@
 Atmosphere atmo;
 
 void setup() {
+  imageMode(CENTER);
   size(400, 400);
   imageMode(CENTER);
   noStroke();
