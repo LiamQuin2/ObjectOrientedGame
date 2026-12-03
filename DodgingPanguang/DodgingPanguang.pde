@@ -1,4 +1,6 @@
 ArrayList<Icicles> ice;
+Atmosphere atmo;
+Panguin pan;
 
 void setup() {
   size(400, 400);
@@ -10,7 +12,10 @@ void setup() {
 }
 
 void draw() {
-  background(255);
+  background(209, 237, 255);
+
+  pan.display();
+  pan.keyPressed();
 
   for (int i = 0; i < ice.size(); i++) {
     ice.get(i).display();
@@ -21,4 +26,6 @@ void draw() {
     Icicles s = new Icicles(random(width), 0);
     ice.add(s);
   }
+
+  atmo.display();
 }

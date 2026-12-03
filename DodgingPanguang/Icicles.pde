@@ -14,10 +14,10 @@ class Icicles {
   void display() {
     image(ice, position.x, position.y);
   }
-  
+
   void move() {
-    velocity = velocity.add(0, gravity); 
-    
+    velocity = velocity.add(0, gravity);
+
     position.add(velocity);
   }
 }
