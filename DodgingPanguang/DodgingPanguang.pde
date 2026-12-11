@@ -3,6 +3,9 @@ Atmosphere atmo;
 Panguin pan;
 StartMenu sm;
 float gameState = 0;
+boolean dead;
+boolean moveL;
+boolean moveR;
 
 void setup() {
   size(400, 400);
@@ -10,7 +13,7 @@ void setup() {
   textAlign(CENTER);
   noStroke();
   atmo = new Atmosphere();
-  pan = new Panguin();
+  pan = new Panguin(width/2, 360);
   sm = new StartMenu();
   ice = new ArrayList<Icicles>();
 }
@@ -21,20 +24,24 @@ void draw() {
       gameState = 1;
     }
   }
-  
-  /*if () {
-    gameState = 0;
-    text("You Died", width/2, 150);
-  }*/
 
+  // start menu
   if (gameState == 0) {
     sm.display();
+    if (dead) {
+      text("Game Over", width/2, 175);
+    }
+    if (!dead) {
+      text("Panguang Dodging", width/2, 175);
+    }
+    // in game
   } else if (gameState == 1) {
+    if (dead) {
+      dead = !dead;
+    }
     background(209, 237, 255);
-
     pan.display();
-    pan.keyPressed();
-
+    atmo.display();
     for (int i = 0; i < ice.size(); i++) {
       ice.get(i).display();
       ice.get(i).move();
@@ -45,6 +52,31 @@ void draw() {
       ice.add(s);
     }
 
-    atmo.display();
+    for (Icicles i : ice) {
+      float space = dist(pan.pos.x, pan.pos.y - 50, i.position.x, i.position.y);
+      if (space <= 30) {
+        pan.pos.x = 200;
+        gameState = 0;
+        dead = true;
+        ice.remove(i);
+      }
+    }
+  }
+}
+
+void keyPressed() {
+  if (key == 'a' || keyCode == LEFT || key == 'A') {
+    moveL = true;
+  }
+  if (key == 'd' || keyCode == RIGHT || key == 'D') {
+    moveR = true;
+  }
+}
+void keyReleased() {
+  if (key == 'a' || keyCode == LEFT || key == 'A') {
+    moveL = false;
+  }
+  if (key == 'd' || keyCode == RIGHT || key == 'D') {
+    moveR = false;
   }
 }

@@ -1,28 +1,27 @@
 class Panguin {
   PImage panguin;
-  float panX = 0;
+  PVector pos;
 
-  Panguin() {
+  Panguin(float temppanX, float temppanY) {
+    pos = new PVector(temppanX, temppanY);
     panguin = loadImage("PanguinImage.png");
   }
 
   void display() {
-    image(panguin, panX + 200, 360, 125, 125);
+    image(panguin, pos.x, pos.y, 125, 125);
 
-    if (panX < -240) {
-      panX = 240;
+    if (moveL == true) {
+      pos.x = pos.x - 2;
     }
-    if (panX > 240) {
-      panX = -240;
+    if (moveR == true) {
+      pos.x = pos.x + 2;
     }
-  }
 
-  void keyPressed() {
-    if (key == 'a' || keyCode == LEFT) {
-      panX = panX - 2;
+    if (pos.x < -20) {
+      pos.x = 420;
     }
-    if (key == 'd' || keyCode == RIGHT) {
-      panX = panX + 2;
+    if (pos.x > 420) {
+      pos.x = -20;
     }
   }
 }
