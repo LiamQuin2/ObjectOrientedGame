@@ -8,7 +8,7 @@ class Atmosphere {
   }
 
   void display() {
-    image(ceiling, width/2, 45);
-    image(floor, width/2, 385);
+    image(ceiling, width/2, 45); // Display the image to this position
+    image(floor, width/2, 385); // Display the image to this position
   }
 }
