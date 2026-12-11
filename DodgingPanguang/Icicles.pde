@@ -2,8 +2,9 @@ class Icicles {
   PImage ice;
   PVector position;
   PVector velocity;
+  PVector acceleration;
   float gravity = 0.1; // Set the gravity to 0.1
-  float acceleration;
+  
 
   Icicles(float tempX, float tempY) {
     position = new PVector(random(tempX), tempY); // Give position PVector a random X value (up to tempX) and a starting Y value
